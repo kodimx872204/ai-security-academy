@@ -215,7 +215,7 @@ function examView(t){
 
 function certCard(c){
  const t = c.track, link = location.origin + location.pathname + "#verify=" + encodeURIComponent(c.id);
- return `<div class="cert"><p style="margin:0;font-weight:600">AI security academy</p><h2>${esc(T("cert_title"))}</h2><p>${esc(T("cert_certifies"))}</p><div class="nm">${esc(c.full_name)}</div>
+ return `<div class="cert"><p style="margin:0;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 12v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#0a2540"/><path d="M21 23 43 23 32 41z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="23" r="5" fill="#fff"/><circle cx="43" cy="23" r="5" fill="#fff"/><circle cx="32" cy="41" r="5.5" fill="#ff5c8a"/></svg><span>AI security <span style="font-weight:400;color:#0b6bcb">academy</span></span></p><h2>${esc(T("cert_title"))}</h2><p>${esc(T("cert_certifies"))}</p><div class="nm">${esc(c.full_name)}</div>
   <p>${T("cert_body",{track:esc(tname(t))})}</p>
   <div class="meta"><div><b>${esc(T("cert_date"))}</b>${esc(fmtDate(c.issued_at))}</div><div><b>${esc(T("cert_score"))}</b>${esc(c.score)}%</div><div><b>${esc(T("cert_id"))}</b>${esc(c.id)}</div></div>
   <p style="font-size:13px;color:#4a6585;margin-top:28px">${esc(T("cert_verify_at",{link}))}<br>${esc(T("cert_disclaimer"))}</p></div>`;
