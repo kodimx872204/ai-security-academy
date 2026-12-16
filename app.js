@@ -54,23 +54,45 @@ function needSignIn(what){
  return `<div class="card"><p>Sign in or create a free account to ${what}. Your progress is saved to your account, on any device.</p><a class="btn" href="#account">Sign in or sign up</a></div>`;
 }
 
+const GRAD = ["linear-gradient(135deg,#0b6bcb,#8fd3ff)","linear-gradient(135deg,#0a2540,#2f7fc1)","linear-gradient(135deg,#12866e,#6fd6c0)","linear-gradient(135deg,#3b3f9e,#8fd3ff)","linear-gradient(135deg,#c0154a,#ff9ab6)","linear-gradient(135deg,#0a2540,#ff5c8a)"];
+const ic = d => `<svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = [
+ ic('<rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 12V6M24 12V6M30 12V6M18 42v-6M24 42v-6M30 42v-6M12 18H6M12 24H6M12 30H6M42 18h-6M42 24h-6M42 30h-6"/><circle cx="24" cy="24" r="4"/>'),
+ ic('<path d="M24 6v34M12 40h24M8 14h32"/><path d="M8 14l-5 12a6 6 0 0 0 10 0zM40 14l-5 12a6 6 0 0 0 10 0z"/>'),
+ ic('<ellipse cx="20" cy="10" rx="12" ry="4"/><path d="M8 10v20c0 2.2 5.4 4 12 4M32 10v8"/><path d="M8 20c0 2.2 5.4 4 12 4"/><rect x="28" y="28" width="14" height="12" rx="2"/><path d="M31 28v-4a4 4 0 0 1 8 0v4"/>'),
+ ic('<circle cx="16" cy="24" r="8"/><path d="M24 24h18M36 24v7M42 24v5"/>'),
+ ic('<path d="M10 36a14 14 0 0 1 28 0z"/><path d="M6 40h36M24 8v6M10 14l4 4M38 14l-4 4"/>'),
+ ic('<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6"/>')
+];
+let filt = "all";
 function home(){
- const dom = t => C.map(m => `<a class="dom" href="#module-${m.n}-${TR[t].slug}"><span class="n">${m.n}</span><span class="t">${esc(m.t)}<br><span class="mut" style="font-size:14px">${esc(m.sum)}</span></span><span class="bar" aria-hidden="true"><i style="width:${m.w/19*100}%"></i></span><span class="st">${m.w}%${passed(m.n,t)?' <span style="color:var(--ok)">✓</span>':''}</span></a>`).join("");
- const trk = t => { const c = certOf(t); return `<div class="card" style="background:var(--bg)"><h3>${TR[t].name} track</h3><p class="mut">${TR[t].who}</p>
-  <div class="prog" aria-label="${doneCount(t)} of 6 domain quizzes passed">${C.map(m=>`<span class="${passed(m.n,t)?'done':''}"></span>`).join("")}</div>
-  <p class="note">${session ? `${doneCount(t)} of 6 domain quizzes passed${c?' · certificate earned':''}` : 'Sign in to save progress and earn a certificate.'}</p>
-  <div class="row"><a class="btn" href="#module-${nextMod(t)}-${TR[t].slug}">${doneCount(t)?'Continue':'Start'} ${TR[t].name}</a>
-  <a class="btn ghost" href="${c?`#certificate=${esc(c.id)}`:`#exam-${TR[t].slug}`}">${c?'View certificate':'Final test'}</a></div></div>`; };
- return `<section class="band"><div class="in hero"><div><h1>Learn to defend people and organisations against AI-powered attacks</h1>
-  <p class="mut">A free course in six domains, built around real attacks from 2026. Study the lessons, pass a short quiz per domain, then take the final test to earn a certificate that anyone can verify online.</p>
-  <div class="row"><a class="btn" href="#module-1-foundations">Start Foundations</a><a class="btn ghost" href="#module-1-practitioner">Start Practitioner</a></div></div>${HERO}</div></section>
- <section class="band" style="background:var(--bg2)"><div class="in tracks">${trk("f")}${trk("p")}</div></section>
- <section class="band"><div class="in"><h2>Six domains, weighted like the exam outline</h2><p class="mut">Bar length shows each domain's share of the final tests. Choose a domain to open its Foundations lessons.</p>${dom("f")}</div></section>
- <section class="band" style="background:var(--bg2)"><div class="in"><h2>How certification works</h2>
-  <div class="tracks"><div><h3>Foundations certificate</h3><p>Pass all six domain quizzes (80%), then a ${TR.f.examN}-question final test drawn across the domains by weight, within ${TR.f.min} minutes. Pass mark ${TR.f.pass}%.</p></div>
-  <div><h3>Practitioner certificate</h3><p>Pass all six domain quizzes (80%), then a ${TR.p.examN}-question final test within ${TR.p.min} minutes. Pass mark ${TR.p.pass}%. Good preparation for professional AI security exams.</p></div></div>
-  <p class="note">Tests are marked on our server, so answers never reach your browser in advance. Each certificate gets a unique ID that employers can check on the Verify page. You can take each final test up to 3 times a day.</p></div></section>`;
+ const card = (m, t) => { const done = passed(m.n,t);
+  return `<a class="course" href="#module-${m.n}-${TR[t].slug}" data-t="${t}"><div class="thumb" style="background:${GRAD[m.n-1]}"><span>Domain ${m.n}</span>${ICON[m.n-1]}</div>
+  <div class="body"><div><span class="pill ${t}">${TR[t].name}</span>${done?'<span class="pill done">Passed</span>':''}</div><h3>${esc(m.t)}</h3><p>${esc(m.sum)}</p>
+  <div class="meta"><span>${(t==='f'?m.f:m.p).length} lessons · quiz</span><span>About ${t==='f'?30:60} min</span></div></div></a>`; };
+ const cards = [].concat(...C.map(m => ["f","p"].map(t => card(m,t)))).join("");
+ const plan = t => { const c = certOf(t), d = doneCount(t);
+  return `<div class="card plan"><div class="art" style="background:${t==='f'?GRAD[0]:GRAD[5]}">${ic(t==='f'?'<path d="M24 6 40 12v12c0 9-7 15-16 18C15 39 8 33 8 24V12z"/><path d="M17 24l5 5 9-10"/>':'<path d="M24 6 40 12v12c0 9-7 15-16 18C15 39 8 33 8 24V12z"/><path d="M18 22h12M18 28h12M24 16v18"/>')}</div>
+  <div><span class="pill ${t}">Learning plan</span><h3 style="margin-top:8px">${TR[t].name} certificate</h3><p class="mut" style="margin:0 0 8px">${TR[t].who}</p>
+  <div class="prog" aria-label="${d} of 6 domain quizzes passed">${C.map(m=>`<span class="${passed(m.n,t)?'done':''}"></span>`).join("")}</div>
+  <p class="note" style="margin:0 0 12px">6 domains · ${TR[t].examN}-question final test · pass mark ${TR[t].pass}%${session?` · ${d} of 6 passed`:''}</p>
+  <div class="row"><a class="btn" href="#module-${nextMod(t)}-${TR[t].slug}">${d?'Continue':'Start'}</a><a class="btn ghost" href="${c?`#certificate=${esc(c.id)}`:`#exam-${TR[t].slug}`}">${c?'View certificate':'Final test'}</a></div></div></div>`; };
+ return `<section class="band heroband"><div class="in hero"><div><h1>Build the skills to defend against AI-powered attacks</h1>
+  <p class="mut">Free, self-paced training in AI security, built around real attacks from 2026. Learn at your level, pass the quizzes, and earn a certificate anyone can verify.</p>
+  <div class="row"><a class="btn" href="#module-1-foundations">Start learning free</a><a class="btn ghost" href="#catalog">Browse the catalog</a></div>
+  <div class="kpis"><div><b>2</b>learning plans</div><div><b>12</b>courses</div><div><b>114</b>practice questions</div><div><b>Free</b>always</div></div></div>${HERO}</div></section>
+ <section class="band"><div class="in"><h2>Learning plans</h2><p class="mut">Follow a plan from start to certificate.</p><div class="tracks">${plan("f")}${plan("p")}</div></div></section>
+ <section class="band" id="catalog" style="padding-top:0"><div class="in"><h2>Course catalog</h2><p class="mut">Six domains, each at two levels. Domain weights follow the exam outline.</p>
+  <div class="filters" role="group" aria-label="Filter by level"><button data-f="all" aria-pressed="${filt==='all'}">All courses</button><button data-f="f" aria-pressed="${filt==='f'}">Foundations</button><button data-f="p" aria-pressed="${filt==='p'}">Practitioner</button></div>
+  <div class="grid" id="grid">${cards}</div></div></section>
+ <section class="band" style="background:#fff;border-top:1px solid var(--line)"><div class="in"><h2>How certification works</h2>
+  <div class="tracks"><div><h3>1. Learn and practise</h3><p class="mut">Each course has short lessons, a real 2026 case study, and a quiz drawn from a larger bank. Pass each quiz with 80%.</p></div>
+  <div><h3>2. Take the final test</h3><p class="mut">Timed, drawn across all six domains by weight, and marked on our server so answers never reach your browser early. Up to 3 attempts a day.</p></div>
+  <div><h3>3. Earn your certificate</h3><p class="mut">Your certificate has a unique ID. Employers can check it on the Verify page.</p></div>
+  <div><h3>Weight of each domain</h3>${C.map(m=>`<div class="dom" style="grid-template-columns:2em minmax(0,1fr) minmax(0,30%) 3em;padding:6px 0"><span class="n" style="font-size:18px">${m.n}</span><span style="font-size:14px">${esc(m.t)}</span><span class="bar"><i style="width:${m.w/19*100}%"></i></span><span class="st">${m.w}%</span></div>`).join("")}</div></div></div></section>`;
 }
+function applyFilter(){ document.querySelectorAll("#grid .course").forEach(c => c.hidden = filt !== "all" && c.dataset.t !== filt);
+ document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filt)); }
 function nextMod(t){ const m = C.find(m => !passed(m.n,t)); return m ? m.n : 1; }
 
 function moduleView(n, t){
@@ -78,10 +100,11 @@ function moduleView(n, t){
  const tn = TR[t].slug, c = m.cs;
  const les = (t==='f'?m.f:m.p).map(([h,b]) => `<div class="lesson"><h3>${h}</h3>${b}</div>`).join("");
  const prev = C.find(x=>x.n==n-1), next = C.find(x=>x.n==+n+1);
- return `<section class="band"><div class="in"><p class="mut"><a href="#home">Course</a> · Domain ${m.n} of 6 · ${m.w}% of the final test</p>
-  <h1>${esc(m.t)}</h1><p class="mut">${esc(m.sum)}</p>
+ return `<section class="band modhead"><div class="in"><p class="mut"><a href="#home">Catalog</a> · Domain ${m.n} of 6 · ${m.w}% of the final test</p>
+  <div class="plan"><div class="art" style="background:${GRAD[m.n-1]}">${ICON[m.n-1]}</div><div><h1>${esc(m.t)}</h1><p class="mut">${esc(m.sum)}</p>
   <div class="tabs" role="group" aria-label="Track"><button aria-pressed="${t==='f'}" data-go="#module-${n}-foundations">Foundations</button><button aria-pressed="${t==='p'}" data-go="#module-${n}-practitioner">Practitioner</button></div>
-  ${t==='p'?`<p class="note">Outline objectives covered:</p><ul class="obj">${m.o.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:''}
+  ${t==='p'?`<p class="mut" style="margin-bottom:6px">Outline objectives covered</p><ul class="obj">${m.o.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:''}</div></div></div></section>
+  <section class="band"><div class="in">
   ${les}
   <div class="case"><h3>Case study: ${esc(c.h)}</h3><p><b>${esc(c.d)}.</b> ${esc(c.x)}</p><p><b>The lesson:</b> ${esc(c.l)}</p><p style="font-size:14px">Sources: ${c.s.map(([a,u])=>`<a href="${u}" rel="noopener">${esc(a)}</a>`).join(", ")}</p></div>
   <h2 id="quiz">Domain quiz</h2><p class="mut">${TR[t].quizN} questions drawn from a larger bank. Pass with 80% to complete this domain.${status.quiz[n+t]!=null?` Your best: ${Math.round(status.quiz[n+t]*100)}%.`:''}</p>
@@ -248,10 +271,10 @@ function route(){
   document.getElementById("vf").onsubmit = e => { e.preventDefault(); const v = document.getElementById("vid").value.trim(); if (v) location.hash = "verify=" + encodeURIComponent(v); };
   if (m[1]) doVerify(m[1]);
  } else if (h === "account") { app.innerHTML = accountView(); bindAccount(); }
- else app.innerHTML = home();
- window.scrollTo(0,0);
+ else { app.innerHTML = home(); applyFilter(); if (h === "catalog") document.getElementById("catalog").scrollIntoView(); }
+ if (h !== "catalog") window.scrollTo(0,0);
 }
-app.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) location.hash = g.dataset.go; });
+app.addEventListener("click", e => { const f = e.target.closest("[data-f]"); if (f) { filt = f.dataset.f; applyFilter(); return; } const g = e.target.closest("[data-go]"); if (g) location.hash = g.dataset.go; });
 window.addEventListener("hashchange", route);
 
 if (sb) {

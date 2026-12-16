@@ -7,87 +7,111 @@
 <meta name="description" content="A free course in AI security with Foundations and Practitioner tracks, server-graded tests and verifiable certificates of completion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f3157;--bg3:#143c68;--ink:#fff;--mut:#b9cde3;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7be0b0}
+<style>:root{color-scheme:light;--navy:#0a2540;--navy2:#123a63;--sky:#8fd3ff;--blue:#0b6bcb;--pink:#ff5c8a;--ok:#12865a;--bg:#f4f7fb;--card:#fff;--ink:#0f1c2e;--mut:#51627a;--line:#dde5ef}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--sky)}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #ffffff1a;padding:10px max(5vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-nav b{font-weight:700;margin-right:auto}
-nav a{text-decoration:none;color:var(--mut);padding:10px 4px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);padding:0 max(4vw,16px);display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;min-height:64px;box-shadow:0 2px 10px #0a254033}
+nav b{font-weight:700;margin-right:auto;color:#fff;display:flex;align-items:center;gap:10px;font-size:18px}
+nav b svg{flex:none}
+nav a{text-decoration:none;color:#cfe0f2;padding:12px 2px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{color:#fff}
-h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px}
-h2{font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 12px}
-h3{font-size:20px;margin:24px 0 8px}
-p,li{max-width:70ch}
+nav #acct{background:var(--sky);color:var(--navy);padding:8px 16px;border-radius:999px}
+h1{font-weight:700;font-size:clamp(32px,4.5vw,48px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-weight:700;font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0 0 10px}
+h3{font-size:19px;margin:22px 0 8px}
+p,li{max-width:72ch}
 .mut{color:var(--mut)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.note{font-size:14px;color:var(--mut)}
+.heroband{background:radial-gradient(ellipse at 85% 20%,#1b5fa0 0,transparent 55%),radial-gradient(ellipse at 10% 110%,#7a2850 0,transparent 50%),var(--navy);color:#fff}
+.heroband .mut{color:#c6d6ea}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.kpis div{font-size:14px;color:#c6d6ea}.kpis b{display:block;font-size:28px;color:#fff;font-weight:700}
 svg text{font-family:"Hanken Grotesk",sans-serif}
-button,.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 20px;border-radius:8px;border:2px solid var(--sky);background:var(--sky);color:#0a2540;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-button.ghost,.btn.ghost{background:transparent;color:var(--sky)}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--blue)}
+.heroband .btn{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+.heroband .btn.ghost{background:transparent;color:#fff;border-color:#ffffff88}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--pink);outline-offset:2px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:700px){.tracks{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--bg2);border-radius:12px;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 1px 3px #0a25400f}
 .card h3{margin-top:0}
-.dom{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,38%) 4em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1a;text-decoration:none;color:#fff}
-.dom:hover .t{color:var(--sky)}
-.dom .n{font-size:26px;font-weight:300;color:var(--sky)}
-.bar{height:10px;background:#ffffff14;border-radius:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--sky)}
+.plan{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
+.plan .art{height:120px;border-radius:12px;display:grid;place-items:center}
+@media(max-width:520px){.plan{grid-template-columns:minmax(0,1fr)}.plan .art{height:90px}}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e6f1fc;color:var(--blue);margin-right:6px}
+.pill.p{background:#ffe6ee;color:#b0164a}
+.pill.done{background:#e3f5ec;color:var(--ok)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.course{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 3px #0a25400f;transition:box-shadow .15s,transform .15s}
+.course:hover{box-shadow:0 8px 24px #0a254026;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.course{transition:none}.course:hover{transform:none}}
+.course .thumb{height:120px;display:grid;place-items:center;position:relative}
+.course .thumb span{position:absolute;left:12px;top:10px;color:#fff;font-size:13px;font-weight:700;opacity:.9}
+.course .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.course h3{margin:0;font-size:18px;line-height:1.25}
+.course p{margin:0;font-size:15px;color:var(--mut)}
+.course .meta{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+.dom{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,38%) 4.5em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.dom .n{font-size:24px;font-weight:700;color:var(--blue)}
+.bar{height:8px;background:#e5ecf4;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
 .dom .st{font-size:14px;color:var(--mut);text-align:right}
 @media(max-width:600px){.dom{grid-template-columns:2em minmax(0,1fr) 3.5em}.dom .bar{display:none}}
-.tabs{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
-.tabs button{background:transparent;color:var(--mut);border-color:#ffffff33}
-.tabs button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky)}
-.lesson{background:var(--bg2);border-radius:12px;padding:8px 24px 16px;margin:16px 0}
-.case{background:var(--pink);color:#2a0712;border-radius:12px;padding:24px;margin:24px 0}
-.case a{color:#2a0712}
+.modhead{background:var(--navy);color:#fff}
+.modhead .mut,.modhead a{color:#c6d6ea}
+.tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.tabs button{background:transparent;color:#fff;border-color:#ffffff55}
+.tabs button[aria-pressed=true]{background:var(--sky);color:var(--navy);border-color:var(--sky)}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 26px 14px;margin:16px 0}
+.case{background:#fff0f4;border:1px solid #ffc2d3;border-left:6px solid var(--pink);border-radius:14px;padding:22px 26px;margin:24px 0}
 .case h3{margin-top:0}
 .obj{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.obj li{background:var(--bg3);border-radius:6px;padding:4px 10px;font-size:14px}
-.q{background:var(--bg2);border-radius:12px;padding:20px 24px;margin:14px 0}
-.q p{font-weight:600;margin-top:0}
-.q label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
-.q label:hover{background:var(--bg3)}
-.q input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--sky)}
-.q .good{background:#7be0b02a;outline:2px solid var(--ok)}
-.q .bad{background:#ff5c8a2a;outline:2px solid var(--pink)}
+.obj li{background:#ffffff1f;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:14px 0}
+.q p{font-weight:700;margin-top:0}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;border:1px solid transparent}
+.q label:hover{background:#f0f5fb}
+.q input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.q .good{background:#e3f5ec;border-color:var(--ok)}
+.q .bad{background:#ffe6ee;border-color:var(--pink)}
 .why{font-size:15px;color:var(--mut);margin:8px 0 0}
-.score{font-size:clamp(40px,6vw,64px);font-weight:300;line-height:1}
-.cert{background:#fff;color:#0a2540;border-radius:6px;padding:clamp(24px,5vw,56px);text-align:center;border:10px solid var(--sky);outline:2px solid #0a2540;outline-offset:-18px;max-width:900px;margin:24px auto}
+.score{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--navy)}
+.cert{background:#fff;color:#0a2540;border-radius:6px;padding:clamp(24px,5vw,56px);text-align:center;border:10px solid var(--navy);outline:2px solid var(--sky);outline-offset:-18px;max-width:900px;margin:24px auto;box-shadow:0 10px 30px #0a254022}
 .cert h2{font-weight:300;font-size:clamp(28px,4vw,44px)}
 .cert .nm{font-size:clamp(28px,5vw,48px);font-weight:700;margin:12px 0;border-bottom:2px solid var(--pink);display:inline-block;padding:0 16px}
 .cert .meta{display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;margin-top:24px;font-size:15px}
 .cert .meta b{display:block;font-size:13px;color:#4a6585;font-weight:600}
-input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:2px solid #ffffff44;background:var(--bg2);color:#fff;min-height:44px;width:min(100%,420px)}
-.note{font-size:14px;color:var(--mut)}
-.prog{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.prog span{width:28px;height:8px;border-radius:4px;background:#ffffff22}
-.prog span.done{background:var(--ok)}
-footer{border-top:1px solid #ffffff1a}
-.legend-chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
-
-.auth{max-width:440px}
+input[type=text],input[type=email],input[type=password]{font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid #b9c7d8;background:#fff;color:var(--ink);min-height:44px;width:min(100%,420px)}
+.auth{max-width:460px}
 .auth label{display:block;margin:12px 0 4px;font-weight:600}
 .auth input{width:100%}
-input[type=email],input[type=password]{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:2px solid #ffffff44;background:var(--bg2);color:#fff;min-height:44px;width:min(100%,420px)}
-.err{color:var(--pink);font-weight:600}
-.okmsg{color:var(--ok);font-weight:600}
-.timer{position:sticky;top:64px;z-index:4;background:var(--pink);color:#2a0712;font-weight:700;padding:8px 14px;border-radius:8px;display:inline-block}
-@media print{nav,footer,.row,.note{display:none!important}body{background:#fff}.cert{margin:0 auto}}
-nav .who{font-size:14px;color:var(--mut)}
+.err{color:#c0154a;font-weight:600}
+.okmsg{color:var(--ok);font-weight:700}
+.timer{position:sticky;top:72px;z-index:4;background:var(--pink);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;display:inline-block}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.prog span{width:28px;height:8px;border-radius:4px;background:#e5ecf4}
+.prog span.done{background:var(--ok)}
+footer{background:var(--navy);color:#c6d6ea}
+footer .note{color:#c6d6ea}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+@media print{nav,footer,.row,.note{display:none!important}body{background:#fff}.cert{margin:0 auto;box-shadow:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><b>AI security academy</b><a href="#home">Course</a><a href="#exam-foundations">Foundations test</a><a href="#exam-practitioner">Practitioner test</a><a href="#verify">Verify a certificate</a><a href="#account" id="acct">Sign in</a></nav>
+<nav aria-label="Main"><b><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 25 6v8c0 6.5-4.6 10.6-11 12C7.6 24.6 3 20.5 3 14V6z" fill="#8fd3ff"/><path d="M9 14.5l3.4 3.4L19.5 10" stroke="#0a2540" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>AI security academy</b><a href="#catalog">Catalog</a><a href="#exam-foundations">Foundations test</a><a href="#exam-practitioner">Practitioner test</a><a href="#verify">Verify a certificate</a><a href="#account" id="acct">Sign in</a></nav>
 <main id="app"><p class="band">Loading the course…</p></main>
 <footer class="band"><div class="in note">An independent, free course. Its six-domain structure and weights follow the public ISC2 AI Security pilot exam outline (October 2026); all lessons and questions are original. This is not an ISC2 course, and its certificates are not ISC2 certifications. We store your email address, test results and the name you put on a certificate, only to run the course and to let others verify your certificate.</div></footer>
 <script src="config.js"></script>
