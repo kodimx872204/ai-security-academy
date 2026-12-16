@@ -311,6 +311,7 @@ function route(){
 }
 app.addEventListener("click", e => { const f = e.target.closest("[data-f]"); if (f) { filt = f.dataset.f; applyFilter(); return; } const g = e.target.closest("[data-go]"); if (g) location.hash = g.dataset.go; });
 window.addEventListener("hashchange", route);
+document.getElementById("brand").addEventListener("click", () => { if (location.hash === "#home" || !location.hash) { route(); scrollTo(0, 0); } });
 document.getElementById("lang").addEventListener("change", async e => { await loadLang(e.target.value); route(); });
 
 (async () => {

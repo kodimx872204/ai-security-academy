@@ -23,6 +23,7 @@ a{color:var(--blue)}
 nav{position:sticky;top:0;z-index:5;background:var(--navy);padding:0 max(4vw,16px);display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;min-height:64px;box-shadow:0 2px 10px #0a254033}
 nav b{font-weight:700;margin-right:auto;color:#fff;display:flex;align-items:center;gap:10px;font-size:18px}
 nav b svg{flex:none}
+nav #brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:inherit;padding:8px 0}
 nav a{text-decoration:none;color:#cfe0f2;padding:12px 2px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{color:#fff}
 nav #acct{background:var(--sky);color:var(--navy);padding:8px 16px;border-radius:999px}
@@ -117,7 +118,7 @@ footer .note{color:#c6d6ea}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><b><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 12v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#8fd3ff"/><path d="M21 23 43 23 32 41z" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="23" r="5" fill="#0a2540"/><circle cx="43" cy="23" r="5" fill="#0a2540"/><circle cx="32" cy="41" r="5.5" fill="#ff5c8a"/></svg><span>AI security <span style="font-weight:400;color:var(--sky)">academy</span></span></b><a href="#catalog" data-i18n="nav_catalog">Catalog</a><a href="#exam-foundations" data-i18n="nav_ftest">Foundations test</a><a href="#exam-practitioner" data-i18n="nav_ptest">Practitioner test</a><a href="#verify" data-i18n="nav_verify">Verify a certificate</a><select id="lang" hidden></select><a href="#account" id="acct">Sign in</a></nav>
+<nav aria-label="Main"><b><a href="#home" id="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 12v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#8fd3ff"/><path d="M21 23 43 23 32 41z" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="23" r="5" fill="#0a2540"/><circle cx="43" cy="23" r="5" fill="#0a2540"/><circle cx="32" cy="41" r="5.5" fill="#ff5c8a"/></svg><span>AI security <span style="font-weight:400;color:var(--sky)">academy</span></span></a></b><a href="#catalog" data-i18n="nav_catalog">Catalog</a><a href="#exam-foundations" data-i18n="nav_ftest">Foundations test</a><a href="#exam-practitioner" data-i18n="nav_ptest">Practitioner test</a><a href="#verify" data-i18n="nav_verify">Verify a certificate</a><select id="lang" hidden></select><a href="#account" id="acct">Sign in</a></nav>
 <main id="app"><p class="band">Loading the course…</p></main>
 <footer class="band"><div class="in note" data-i18n="footer">An independent, free course. Its six-domain structure and weights follow the public ISC2 AI Security pilot exam outline (October 2026); all lessons and questions are original. This is not an ISC2 course, and its certificates are not ISC2 certifications. We store your email address, test results and the name you put on a certificate, only to run the course and to let others verify your certificate.</div></footer>
 <script src="config.js"></script>
